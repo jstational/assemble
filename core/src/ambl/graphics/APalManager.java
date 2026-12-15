@@ -4,6 +4,7 @@ import arc.graphics.*;
 import arc.util.serialization.*;
 
 import ambl.data.ADataManager;
+import ambl.AssembleMod;
 
 public final class APalManager {
     private static String desc, name, displayName;
@@ -12,35 +13,63 @@ public final class APalManager {
 
     public static void init() {}
 
+    /**
+     * @return The color in the loaded palette associated with this name, else black
+     */
     public static Color getColorByName(String name) {
-        if(name == null) return Color.valueOf("000000");
-        String namet = name.trim();
-        return switch(namet) {
-            case "uiLighter" -> pal.uiLighter;
-            case "uiLight" -> pal.uiLight;
-            case "ui" -> pal.ui;
-            case "uiDark" -> pal.uiDark;
-            case "uiDarker" -> pal.uiDarker;
-            case "uiDarkest" -> pal.uiDarkest;
+        if(name == null) return Color.black;
+        if(AssembleMod.palettes) {
+            return switch(name) {
+                case "uiLighter" -> pal.uiLighter;
+                case "uiLight" -> pal.uiLight;
+                case "ui" -> pal.ui;
+                case "uiDark" -> pal.uiDark;
+                case "uiDarker" -> pal.uiDarker;
+                case "uiDarkest" -> pal.uiDarkest;
 
-            case "modified" -> pal.modified;
-            case "deleted" -> pal.deleted;
-            case "added" -> pal.added;
+                case "modified" -> pal.modified;
+                case "deleted" -> pal.deleted;
+                case "added" -> pal.added;
 
-            case "type" -> pal.type;
-            case "callable" -> pal.callable;
-            case "var" -> pal.var;
-            case "identifier" -> pal.identifier;
-            case "comment" -> pal.comment;
-            case "number" -> pal.number;
-            case "string" -> pal.string;
-            case "special" -> pal.special;
+                case "type" -> pal.type;
+                case "callable" -> pal.callable;
+                case "var" -> pal.var;
+                case "comment" -> pal.comment;
+                case "number" -> pal.number;
+                case "string" -> pal.string;
+                case "special" -> pal.special;
 
-            case "depth1" -> pal.depth1;
-            case "depth2" -> pal.depth2;
-            case "depth3" -> pal.depth3;
+                case "depth1" -> pal.depth1;
+                case "depth2" -> pal.depth2;
+                case "depth3" -> pal.depth3;
 
-            default -> Color.valueOf("000000");
+                default -> Color.black;
+            }
+        }
+        return switch(name) {
+            case "uiLighter" -> Color.white;
+            case "uiLight" -> Color.lightGray;
+            case "ui" -> Color.gray;
+            case "uiDark" -> Color.darkGray;
+            case "uiDarker" -> Color.darkGray;
+            case "uiDarkest" -> Color.black;
+
+            case "modified" -> Color.blue;
+            case "deleted" -> Color.red;
+            case "added" -> Color.green;
+
+            case "type" -> Color.yellow;
+            case "callable" -> Color.magenta;
+            case "var" -> Color.goldenrod;
+            case "comment" -> Color.forest;
+            case "number" -> Color.acid;
+            case "string" -> Color.teal;
+
+            case "depth1" -> Color.salmon;
+            case "depth2" -> Color.purple;
+            case "depth3" -> Color.maroon;
+
+            default -> Color.black;
         }
     }
 

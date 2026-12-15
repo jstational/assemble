@@ -22,9 +22,6 @@ jobs:
         with:
           packages: "platform-tools platforms;android-33 build-tools;33.0.3"
 
-      - name: "Extract correct gradle script"
-        run: cp ./gradle/build.build.gradle.kts ./build.gradle.kts
-
       - name: "Setup gradle"
         uses: "gradle/actions/setup-gradle@v6"
             

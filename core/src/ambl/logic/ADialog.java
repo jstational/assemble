@@ -20,15 +20,11 @@ public class ADialog extends LogicDialog {
         super();
 
         for(EventListener curlistener : getListeners().copy()) {
-            if(curlistener instanceof VisibilityListener) {
-                removeListener(curlistener);
-            }
+            if(curlistener instanceof VisibilityListener) removeListener(curlistener);
         }
 
         hidden(() -> {
-            if(Vars.state.isGame() && !Vars.net.active() && wasPaused) {
-                Vars.state.set(GameState.State.playing);
-            }
+            if(Vars.state.isGame() && !Vars.net.active() && wasPaused) Vars.state.set(GameState.State.playing);
             Sounds.uiButton.play();
         });
 
@@ -56,9 +52,7 @@ public class ADialog extends LogicDialog {
     @Override
     public void show(String code, LExecutor executor, boolean privileged, Cons<String> modified) {
         consumerf = compiled -> {
-            if(forceRecompile || !compiled.equals(code)) {
-                modified.get(compiled);
-            }
+            if(forceRecompile || !compiled.equals(code)) modified.get(compiled);
         };
         
         // TODO

@@ -8,7 +8,7 @@ import ambl.graphics.PopupManager;
 import ambl.*;
 
 public final class ADataManager {
-    static Fi dataDirectory, libraries, palettes, config;
+    public static Fi dataDirectory, libraries, palettes, config;
 
     private ADataDirs() {}
 

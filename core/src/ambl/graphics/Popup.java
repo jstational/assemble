@@ -10,6 +10,7 @@ public class Popup extends Table {
     private Image image;
     private Label text;
     private Seq<Button> buttons;
+    public Cons<Popup> onClose;
 
     public Popup(Drawable logo, String msg, Cons<Popup> create, ObjectMap<String, Cons<Popup>> buttons) {}
 

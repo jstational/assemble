@@ -9,21 +9,25 @@ import arc.struct.*;
 import arc.scene.style.*;
 import arc.*;
 import arc.files.Fi;
+import arc.util.Log;
 
 import ambl.data.*;
 import ambl.graphics.*;
 import ambl.logic.*;
 
 public final class AssembleMod extends Mod {
-    public static final int version = 0 /* replace this with the version field in buildSettings */;
+    private static int version = 0;
 
     public static boolean
     disabled = false,
     libraries = true,
     palettes = true,
-    
     defaultPalette = true,
     standardExtensions = true;
+
+    public int version() {
+        return version;
+    }
 
     private final Seq<String> incompatibleMods = Seq.with(
         "LogicSugar", "mlog-assertions-8"
@@ -34,6 +38,18 @@ public final class AssembleMod extends Mod {
         Vars.ui.settings.addCategory("Assemble", new TextureRegionDrawable(Core.atlas.find("assemble")), table -> {
             
         });
+
+        try {
+            LoadedMod mod = Vars.mods.getMod("ambl")
+            if(mod == null) {
+                disabled = true;
+                return;
+            }
+            version = Integer.parseInt(mod.meta.version.trim());
+        } catch(NumberFormatException e) {
+            disabled = true;
+            return;
+        }
 
         if(Vars.mobile || Vars.ios || Vars.android || Vars.testMobile || Vars.headless) {
             PopupManager.error("Assemble could not initialize, you are playing on a mobile or headless device", 1);

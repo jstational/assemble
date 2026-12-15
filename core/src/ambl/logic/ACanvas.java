@@ -22,15 +22,8 @@ public class ACanvas extends LCanvas {
     @Override
     public void load(String code) {}
 
-    public class ATextEditor extends Table {
-        private boolean isRaw;
-        private String rawText;
-
+    public static class ATextEditor extends Table {
         public ATextEditor() {
-            isRaw = false;
-
-            rawText = "";
-
             addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, KeyCode button) {
@@ -42,18 +35,14 @@ public class ACanvas extends LCanvas {
             });
         }
 
-        public void load(String code) {
-            isRaw = false;
-        }
-
-        public void loadRaw(String code) {
-            isRaw = true;
-        }
-
         public String getText() {
             return rawText;
         }
 
         public void rebuild() {}
+    }
+
+    public static enum LintingLevel {
+        basic, advanced;
     }
 }

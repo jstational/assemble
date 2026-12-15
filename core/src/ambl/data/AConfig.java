@@ -19,7 +19,7 @@ public final class AConfig {
     public static void init() {}
 
     public static Fi getConfigDir() {
-        return config;
+        return ADataManager.config;
     }
 
     public static void addConfig(String name, String val) {}

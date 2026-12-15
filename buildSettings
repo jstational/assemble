@@ -1,6 +1,3 @@
-androidSDKVer 33
-androidBuildToolsVer 33.0.3
-
 # Mindustry version to depend on.
 # Valid values:
 # - latest: depend on the latest release of mindustry
