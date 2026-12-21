@@ -1,6 +1,7 @@
 package ambl.graphics;
 
 import arc.graphics.*;
+import arc.files.Fi;
 import arc.util.serialization.*;
 
 import ambl.data.ADataManager;
@@ -95,4 +96,34 @@ public final class APalManager {
     }
 
     public static void loadPalette(JsonValue json) {}
+
+    public static class APal {
+        public String desc, name, displayName;
+        public Color
+        uiLightest,
+        uiLighter,
+        uiLight,
+        ui,
+        uiDark,
+        uiDarker,
+        uiDarkest,
+
+        modified,
+        deleted,
+        added,
+
+        type,
+        callable,
+        var,
+        comment,
+        number,
+        string,
+        special,
+
+        depth1,
+        depth2,
+        depth3;
+
+        public void savePalette(Fi file) {}
+    }
 }

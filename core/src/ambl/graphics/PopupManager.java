@@ -21,10 +21,6 @@ public final class PopupManager {
         warning(msg, time, null);
     }
 
-    public static void warning(String msg) {
-        warning(msg, 1f);
-    }
-
 
     public static void error(String msg, float time, Cons<Popup> create, ObjectMap<String, Cons<Popup>> buttons) {}
 
@@ -38,10 +34,6 @@ public final class PopupManager {
 
     public static void error(String msg, float time) {
         error(msg, time, null);
-    }
-
-    public static void error(String msg) {
-        error(msg, 1f);
     }
 
 
@@ -59,18 +51,13 @@ public final class PopupManager {
         info(msg, time, null);
     }
 
-    public static void info(String msg) {
-        info(msg, 1f);
-    }
-
 
     public static void popup(Popup popup, float time) {}
 
-    public static void popup(Popup popup) {
-        popup(popup, 1f);
-    }
-
     public static void closeCurrent() {
-        if(current != null) current.destroy();
+        if(current != null) {
+            PopupList.add(current);
+            current.close();
+        }
     }
 }

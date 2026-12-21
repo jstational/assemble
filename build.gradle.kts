@@ -1,10 +1,11 @@
-import org.gradle.jvm.tasks.Jar
-import java.nio.file.*
-import java.io.*
-import java.util.zip.*
+import java.io.File
 import java.util.*
 
-plugins {java}
+import org.gradle.jvm.tasks.Jar
+
+plugins {
+    java
+}
 
 val buildConfig: Map<String, String> = File(projectDir, "buildConfig").readLines().map{it.trim()}.filterNot{it.isEmpty() || it.startsWith("#")}.associate{it.substringBefore(" ") to it.substringAfter(" ", "").trim()}
 fun getBuildConfig(name: String): String = buildConfig[name] ?: ""
@@ -15,7 +16,6 @@ fun getBuildSetting(name: String): String = buildSetting[name] ?: ""
 val isWindows: Boolean = System.getProperty("os.name").lowercase().contains("windows")
 val sdkRoot = System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT") ?: ""
 
-val assembleVersion: String = getBuildSetting("assembleVersion")
 val mindustryVersion: String = getBuildSetting("mindustryVersion")
 
 fun getProvInBuildDir(fi: String): Provider<RegularFile> {return layout.buildDirectory.file(fi)}
@@ -56,10 +56,12 @@ val dex = tasks.register("dex") {
             val classpaths = configurations.compileClasspath.get().files + configurations.runtimeClasspath.get().files + File(androidJar)
             val commands = mutableListOf(d8Path, "--min-api", "14", "--output", getFileInBuildDir("libs/dex.zip").absolutePath, jar.get().archiveFile.get().asFile.absolutePath)
 
-            classpaths.forEach {file -> if(file.exists()) {
-                commands.add("--classpath")
-                commands.add(file.absolutePath)
-            }}
+            classpaths.forEach {file -> 
+                if(file.exists()) {
+                    commands.add("--classpath")
+                    commands.add(file.absolutePath)
+                }
+            }
 
             val process = ProcessBuilder(commands).directory(layout.buildDirectory.asFile.get()).redirectOutput(ProcessBuilder.Redirect.INHERIT).redirectError(ProcessBuilder.Redirect.INHERIT).start()
             val result: Int = process.waitFor()

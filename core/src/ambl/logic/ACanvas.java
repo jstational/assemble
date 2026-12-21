@@ -42,7 +42,11 @@ public class ACanvas extends LCanvas {
         public void rebuild() {}
     }
 
-    public static enum LintingLevel {
+    public enum LintingLevel {
         basic, advanced;
+    }
+
+    public static class Highlighter {
+        public Highlighter() {}
     }
 }

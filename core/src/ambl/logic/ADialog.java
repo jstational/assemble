@@ -13,6 +13,7 @@ import arc.func.Cons;
 import ambl.lang.*;
 
 public class ADialog extends LogicDialog {
+    public Compiler mainCompiler;
     public Cons<String> consumerf = str -> {};
     public boolean forceRecompile;
 

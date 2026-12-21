@@ -16,7 +16,7 @@ import ambl.graphics.*;
 import ambl.logic.*;
 
 public final class AssembleMod extends Mod {
-    private static int version = 0;
+    private static int version = 1;
 
     public static boolean
     disabled = false,

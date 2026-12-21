@@ -8,7 +8,7 @@
     "subtitle": "",
 
     "hidden": true,
-    "minGameVersion": "160.7",
+    "minGameVersion": "160.8",
 
     "java": true,
     "main": "ambl.AssembleMod",

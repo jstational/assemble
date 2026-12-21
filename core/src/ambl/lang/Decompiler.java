@@ -1,10 +1,10 @@
 package ambl.lang;
 
-public class ADecompiler {
+public class Decompiler {
     private final String src;
     private final int srclen;
 
-    public ADecompiler(String src) {
+    public Decompiler(String src) {
         this.src = src;
         this.srclen = src.length();
     }

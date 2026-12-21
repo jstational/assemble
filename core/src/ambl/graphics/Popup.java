@@ -41,4 +41,6 @@ public class Popup extends Table {
     public Popup(String logo, String msg) {
         this(Image(Core.atlas.find(logo)), msg);
     }
+
+    public void close() {}
 }
