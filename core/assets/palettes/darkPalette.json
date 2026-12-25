@@ -1,0 +1,27 @@
+{
+    "name": "dark",
+    "displayName": "Dark",
+    "desc": "Default dark color palette for assemble",
+
+    "uiLighter": "303640",
+    "uiLight": "272b33",
+    "ui": "1d2026",
+    "uiDark": "14161a",
+    "uiDarker": "0a0b0d",
+
+    "modified": "ffff80",
+    "deleted": "ff8080",
+    "added": "80ff80",
+    
+    "type": "f9ff8c",
+    "callable": "8cbcff",
+    "var": "ffb294",
+    "comment": "454545",
+    "number": "85ffce",
+    "string": "be85ff",
+    "special": "3a5487",
+
+    "depth1": "ff8c8c",
+    "depth2": "8cff8c",
+    "depth3": "8c8cff"
+}

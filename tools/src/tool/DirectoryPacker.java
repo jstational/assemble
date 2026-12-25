@@ -8,12 +8,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-// a standalone image packer which uses arc's .aatls format and my custom architecture
 public class DirectoryPacker {
     private File rootDir;
     private File outputDir;
 
-    private boolean silent;
+    private boolean silent = true;
 
     public DirectoryPacker(File rootDir, File outputDir) {
         if(rootDir == null) throw new NullPointerException("Provided root must not be null!");

@@ -1,28 +1,25 @@
 package ambl.logic;
 
+import arc.scene.ui.*;
+import arc.scene.event.*;
+import arc.func.Cons;
+
 import mindustry.logic.*;
 import mindustry.*;
 import mindustry.core.*;
 import mindustry.game.*;
 import mindustry.gen.*;
 
-import arc.scene.ui.*;
-import arc.scene.event.*;
-import arc.func.Cons;
-
 import ambl.lang.*;
 
 public class ADialog extends LogicDialog {
-    public Compiler mainCompiler;
     public Cons<String> consumerf = str -> {};
     public boolean forceRecompile;
 
     public ADialog() {
         super();
 
-        for(EventListener curlistener : getListeners().copy()) {
-            if(curlistener instanceof VisibilityListener) removeListener(curlistener);
-        }
+        for(EventListener curlistener : getListeners().copy()) if(curlistener instanceof VisibilityListener) removeListener(curlistener);
 
         hidden(() -> {
             if(Vars.state.isGame() && !Vars.net.active() && wasPaused) Vars.state.set(GameState.State.playing);

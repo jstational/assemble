@@ -5,15 +5,16 @@ import arc.func.Cons;
 
 import ambl.AssembleMod;
 
-public class Compiler {
-    StringBuilder compiled = new StringBuilder();
-    int srclen;
-    char cc;
-    int i;
+public class ACompiler {
+    private StringBuilder compiled = new StringBuilder();
+    private final int srclen;
+    private char cc;
+    private int i;
 
-    public Compiler() {}
+    public ACompiler() {}
 
     public String compile(String src) {
+        compiled.setLength(0);
         srclen = src.length();
         i = 0;
         while(i <= srclen) {
@@ -31,16 +32,16 @@ public class Compiler {
                                 case 'n' -> {}
                                 case '"' -> {}
                                 case 'u' -> {
-                                    if(++i => srclen) return "ERROR placeholder";
+                                    if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
                                     if(!Character.digit(cc, 16)) return "ERROR placeholder";
-                                    if(++i => srclen) return "ERROR placeholder";
+                                    if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
                                     if(!Character.digit(cc, 16)) return "ERROR placeholder";
-                                    if(++i => srclen) return "ERROR placeholder";
+                                    if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
                                     if(!Character.digit(cc, 16)) return "ERROR placeholder";
-                                    if(++i => srclen) return "ERROR placeholder";
+                                    if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
                                     if(!Character.digit(cc, 16)) return "ERROR placeholder";
                                 }
@@ -48,12 +49,16 @@ public class Compiler {
                             }
                         } else if(cc == '"') break;
                     }
-                    if(++i => srclen) return "ERROR placeholder"; // because the statement didnt end
+                    if(++i >= srclen) return "ERROR placeholder"; // because the statement didnt end
                     cc = src.charAt(i);
                 }
-                case '\'' -> {}
+                case '\'' -> {
+                    // TODO
+                }
             }
         }
+
+        // TODO
 
         compiled.setLength(0);
 

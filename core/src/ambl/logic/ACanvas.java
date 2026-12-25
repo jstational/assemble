@@ -1,11 +1,11 @@
 package ambl.logic;
 
-import mindustry.logic.*;
-
 import arc.scene.ui.layout.*;
 import arc.*;
 import arc.input.*;
 import arc.scene.event.*;
+
+import mindustry.logic.*;
 
 public class ACanvas extends LCanvas {
     public ATextEditor editor;
@@ -23,6 +23,9 @@ public class ACanvas extends LCanvas {
     public void load(String code) {}
 
     public static class ATextEditor extends Table {
+        public ALinter linter;
+        public AHighlighter highlighter;
+
         public ATextEditor() {
             addListener(new InputListener() {
                 @Override
@@ -42,11 +45,17 @@ public class ACanvas extends LCanvas {
         public void rebuild() {}
     }
 
-    public enum LintingLevel {
-        basic, advanced;
+    public static class ALinter {
+        public ALintingLevel level;
+
+        public ALinter() {}
+
+        public enum ALintingLevel {
+            basic, advanced;
+        }
     }
 
-    public static class Highlighter {
-        public Highlighter() {}
+    public static class AHighlighter {
+        public AHighlighter() {}
     }
 }

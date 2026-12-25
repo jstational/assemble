@@ -4,29 +4,25 @@ import arc.graphics.*;
 import arc.files.Fi;
 import arc.util.serialization.*;
 
-import ambl.data.ADataManager;
+import ambl.data.AData;
 import ambl.AssembleMod;
 
-public final class APalManager {
-    private static String desc, name, displayName;
+public class APals {
+    private String desc, name, displayName;
 
-    private static APal pal;
+    private APal pal;
 
-    public static void init() {}
+    public APals() {}
 
-    /**
-     * @return The color in the loaded palette associated with this name, else black
-     */
-    public static Color getColorByName(String name) {
+    public Color getColorByName(String name) {
         if(name == null) return Color.black;
-        if(AssembleMod.palettes) {
+        if(AFeatures.palettes) {
             return switch(name) {
                 case "uiLighter" -> pal.uiLighter;
                 case "uiLight" -> pal.uiLight;
                 case "ui" -> pal.ui;
                 case "uiDark" -> pal.uiDark;
                 case "uiDarker" -> pal.uiDarker;
-                case "uiDarkest" -> pal.uiDarkest;
 
                 case "modified" -> pal.modified;
                 case "deleted" -> pal.deleted;
@@ -45,15 +41,13 @@ public final class APalManager {
                 case "depth3" -> pal.depth3;
 
                 default -> Color.black;
-            }
-        }
-        return switch(name) {
+            };
+        } else return switch(name) {
             case "uiLighter" -> Color.white;
             case "uiLight" -> Color.lightGray;
             case "ui" -> Color.gray;
             case "uiDark" -> Color.darkGray;
             case "uiDarker" -> Color.darkGray;
-            case "uiDarkest" -> Color.black;
 
             case "modified" -> Color.blue;
             case "deleted" -> Color.red;
@@ -71,42 +65,40 @@ public final class APalManager {
             case "depth3" -> Color.maroon;
 
             default -> Color.black;
-        }
+        };
     }
 
-    public static APal getPalette() {
+    public APal getPalette() {
         return pal;
     }
 
-    public static void savePalette(Fi file) {}
+    public void savePalette(Fi file) {}
 
-    public static void loadPaletteFile(String name) {
+    public void loadPaletteFile(String name) {
         if(name == null) return;
         loadPalette(ADataDirs.palettes.child(name));
     }
 
-    public static void loadPalette(Fi file) {
+    public void loadPalette(Fi file) {
         if(file == null || !file.exists() || file.isDirectory()) return;
         loadPaletteString(asFile.readString());
     }
 
-    public static void loadPalette(String pal) {
+    public void loadPalette(String pal) {
         if(pal == null) return;
         loadPaletteJson(new JsonReader().parse(pal));
     }
 
-    public static void loadPalette(JsonValue json) {}
+    public void loadPalette(JsonValue json) {}
 
     public static class APal {
         public String desc, name, displayName;
         public Color
-        uiLightest,
         uiLighter,
         uiLight,
         ui,
         uiDark,
         uiDarker,
-        uiDarkest,
 
         modified,
         deleted,

@@ -1,26 +1,47 @@
 package ambl.data;
 
+import java.io.IOException;
+
 import arc.files.Fi;
 import arc.util.serialization.*;
 import arc.util.ArcRuntimeException;
 import arc.struct.ObjectMap;
+import arc.util.Timer;
+import arc.util.Log;
 
-import ambl.AVars;
+import ambl.AModules;
 
-/**
- * Manages consistent configuration across sessions, should not be used to store states that change quickly
- */
-public final class AConfig {
-    private static ObjectMap<String, String> config = new ObjectMap<>;
-    private static boolean hasUncommitted = false;
+public class AConfig {
+    protected ObjectMap<String, String> config = new ObjectMap<>;
+    protected Timer.Task currentTask;
 
-    private AConfig() {}
+    public AConfig() {}
 
-    public static void init() {}
-
-    public static Fi getConfigDir() {
-        return ADataManager.config;
+    public Fi file() {
+        return AData.config;
     }
 
-    public static void addConfig(String name, String val) {}
+    public void addConfig(String name, String val) {
+        if(!AModules.config) return;
+        currentTask.cancel();
+        config.put(name, val);
+        currentTask = Timer.schedule(() -> save());
+    }
+
+    public void removeConfig(String name) {
+        if(!AModules.config) return;
+        currentTask.cancel();
+        config.remove(name);
+        currentTask = Timer.schedule(() -> save());
+    }
+
+    protected void save() {
+        try {
+            // TODO
+        } catch(IOException err) {
+            Log.err("Failed to save assemble settings, run ambl.data.AData.fixConfigPath() to attempt fixing")
+            Log.err(err);
+            AModules.config = false;
+        }
+    }
 }

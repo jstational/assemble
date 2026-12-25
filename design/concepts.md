@@ -35,11 +35,11 @@ containers refer to both callables and classes
  - callable parameters can be pointers
 
 #### primitives
- - `num`  
+ - `num`
    - represents a double
  - `bool`
  - `char`
  - `conststr`
- - `constarr`
-   - must be a final variable
+ - `pool`
+   - must explicitly be a final variable
    - handled by creating a variable for each index

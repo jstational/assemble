@@ -1,0 +1,27 @@
+{
+    "name": "light",
+    "displayName": "Light",
+    "desc": "Default light color palette for assemble",
+
+    "uiLighter": "",
+    "uiLight": "",
+    "ui": "",
+    "uiDark": "",
+    "uiDarker": "",
+
+    "modified": "ffff80",
+    "deleted": "ff8080",
+    "added": "80ff80",
+    
+    "type": "f9ff8c",
+    "callable": "8cbcff",
+    "var": "ffb294",
+    "comment": "454545",
+    "number": "85ffce",
+    "string": "be85ff",
+    "special": "3a5487",
+
+    "depth1": "ff8c8c",
+    "depth2": "8cff8c",
+    "depth3": "8c8cff"
+}

@@ -1,3 +1,3 @@
 # config for building yourself
-androidSDKVer 33
-androidBuildToolsVer 33.0.3
+androidPlatformToolsVer 37.0.4
+androidBuildToolsVer 36.0.0
