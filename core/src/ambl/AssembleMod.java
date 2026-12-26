@@ -10,11 +10,13 @@ import arc.util.Log;
 import mindustry.Vars;
 import mindustry.ui.dialogs.*;
 import mindustry.mod.Mods;
+import mindustry.mod.Mod;
 
 import ambl.logic.ADialog;
 
 public final class AssembleMod extends Mod {
     public static final int version = getVersion();
+    private static final Seq<String> incompatibleMods = Seq.with("LogicSugar");
 
     private static int getVersion() {
         try {
@@ -31,18 +33,16 @@ public final class AssembleMod extends Mod {
         }
     }
 
-    private static final Seq<String> incompatibleMods = Seq.with("LogicSugar");
-
     @Override
     public void init() {
         Vars.ui.settings.addCategory("Assemble", new TextureRegionDrawable(Core.atlas.find("assemble")), table -> {});
 
         for(String curmod : incompatibleMods) if(Vars.mods.getMod(curmod) != null) {
-            PopupManager.error("Assemble could not initialize, incompatible mods are active. See list of incompatible mods in settings", 1);
-            AModules.libraries = false;
-            AModules.palettes = false;
-            AModules.config = false;
-            AModules.extensions = false;
+            Log.err("Assemble could not initialize, incompatible mods are active. See list of incompatible mods in settings");
+            AModules.libsEnabled = false;
+            AModules.palsEnabled = false;
+            AModules.configEnabled = false;
+            AModules.extsEnabled = false;
             return;
         }
 

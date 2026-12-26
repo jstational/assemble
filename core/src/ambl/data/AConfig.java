@@ -17,22 +17,18 @@ public class AConfig {
 
     public AConfig() {}
 
-    public Fi file() {
-        return AData.config;
-    }
-
     public void addConfig(String name, String val) {
-        if(!AModules.config) return;
+        if(!AModules.configEnabled) return;
         currentTask.cancel();
         config.put(name, val);
-        currentTask = Timer.schedule(() -> save());
+        currentTask = Timer.schedule(() -> save(), 10);
     }
 
     public void removeConfig(String name) {
-        if(!AModules.config) return;
+        if(!AModules.configEnabled) return;
         currentTask.cancel();
         config.remove(name);
-        currentTask = Timer.schedule(() -> save());
+        currentTask = Timer.schedule(() -> save(), 10);
     }
 
     protected void save() {
@@ -41,7 +37,7 @@ public class AConfig {
         } catch(IOException err) {
             Log.err("Failed to save assemble settings, run ambl.data.AData.fixConfigPath() to attempt fixing");
             Log.err(err);
-            AModules.config = false;
+            AModules.configEnabled = false;
         }
     }
 }

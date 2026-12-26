@@ -1,7 +1,10 @@
-package ambl.ext;
+package ambl.exts;
 
 import arc.struct.Seq;
 import arc.struct.ObjectMap;
+import arc.files.Fi;
+
+import ambl.data.AData;
 
 public class AExts {
     public Seq<AExt> exts;

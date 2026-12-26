@@ -60,7 +60,7 @@ public class ADialog extends LogicDialog {
 
     @Override
     public void hide() {
-        if(canvas != null && canvas.editor != null) {
+        if(canvas != null && ((ACanvas) canvas).editor != null) {
 
             // TODO
 

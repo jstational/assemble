@@ -16,7 +16,7 @@ public class APals {
 
     public Color getColorByName(String name) {
         if(name == null) return Color.black;
-        if(AFeatures.palettes) {
+        if(AModules.palsEnabled) {
             return switch(name) {
                 case "uiLighter" -> pal.uiLighter;
                 case "uiLight" -> pal.uiLight;
@@ -42,30 +42,7 @@ public class APals {
 
                 default -> Color.black;
             };
-        } else return switch(name) {
-            case "uiLighter" -> Color.white;
-            case "uiLight" -> Color.lightGray;
-            case "ui" -> Color.gray;
-            case "uiDark" -> Color.darkGray;
-            case "uiDarker" -> Color.darkGray;
-
-            case "modified" -> Color.blue;
-            case "deleted" -> Color.red;
-            case "added" -> Color.green;
-
-            case "type" -> Color.yellow;
-            case "callable" -> Color.magenta;
-            case "var" -> Color.goldenrod;
-            case "comment" -> Color.forest;
-            case "number" -> Color.acid;
-            case "string" -> Color.teal;
-
-            case "depth1" -> Color.salmon;
-            case "depth2" -> Color.purple;
-            case "depth3" -> Color.maroon;
-
-            default -> Color.black;
-        };
+        } else return null;
     }
 
     public APal getPalette() {
@@ -76,17 +53,17 @@ public class APals {
 
     public void loadPaletteFile(String name) {
         if(name == null) return;
-        loadPalette(ADataDirs.palettes.child(name));
+        loadPalette(AData.palettes.child(name));
     }
 
     public void loadPalette(Fi file) {
         if(file == null || !file.exists() || file.isDirectory()) return;
-        loadPaletteString(asFile.readString());
+        loadPalette(file.asFile().readString());
     }
 
     public void loadPalette(String pal) {
         if(pal == null) return;
-        loadPaletteJson(new JsonReader().parse(pal));
+        loadPalette(new JsonReader().parse(pal));
     }
 
     public void loadPalette(JsonValue json) {}

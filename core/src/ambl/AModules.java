@@ -5,7 +5,7 @@ import ambl.libs.ALibEditorDialog;
 import ambl.data.AConfig;
 import ambl.data.AData;
 import ambl.lang.ALangs;
-import ambl.lang.AEncoding;
+import ambl.lang.ADecompiler;
 import ambl.lang.ACompiler;
 import ambl.graphics.APals;
 import ambl.graphics.APalEditorDialog;
@@ -19,18 +19,18 @@ public final class AModules {
     public static AConfig config = new AConfig();
     public static AData data = new AData();
 
-    public static APals pal = new APals();
+    public static APals pals = new APals();
 
     public static ALangs langs = new ALangs();
     public static ACompiler mainCompiler = new ACompiler();
-    public static AEncoding mainEncoding = new AEncoding();
+    public static ADecompiler mainDecompiler = new ADecompiler();
 
     public static ALibEditorDialog libEditor = new ALibEditorDialog();
 
-    public static boolean libraries = true;
-    public static boolean palettes = true;
-    public static boolean config = true;
-    public static boolean extensions = true;
+    public static boolean libsEnabled = true;
+    public static boolean palsEnabled = true;
+    public static boolean configEnabled = true;
+    public static boolean extsEnabled = true;
 
     private AModules() {}
 }

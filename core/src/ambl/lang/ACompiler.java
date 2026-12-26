@@ -1,4 +1,4 @@
-package ambl.logic;
+package ambl.lang;
 
 import arc.struct.*;
 import arc.func.Cons;
@@ -7,7 +7,7 @@ import ambl.AssembleMod;
 
 public class ACompiler {
     private StringBuilder compiled = new StringBuilder();
-    private final int srclen;
+    private int srclen;
     private char cc;
     private int i;
 
@@ -34,16 +34,16 @@ public class ACompiler {
                                 case 'u' -> {
                                     if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
-                                    if(!Character.digit(cc, 16)) return "ERROR placeholder";
+                                    if(!Character.digit(cc, 16) < 0) return "ERROR placeholder";
                                     if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
-                                    if(!Character.digit(cc, 16)) return "ERROR placeholder";
+                                    if(!Character.digit(cc, 16) < 0) return "ERROR placeholder";
                                     if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
-                                    if(!Character.digit(cc, 16)) return "ERROR placeholder";
+                                    if(!Character.digit(cc, 16) < 0) return "ERROR placeholder";
                                     if(++i >= srclen) return "ERROR placeholder";
                                     cc = src.charAt(i);
-                                    if(!Character.digit(cc, 16)) return "ERROR placeholder";
+                                    if(!Character.digit(cc, 16) < 0) return "ERROR placeholder";
                                 }
                                 default -> {
                                     return "ERROR placeholder";

@@ -2,6 +2,8 @@ package ambl.libs;
 
 import arc.struct.Seq;
 
+import ambl.data.AData;
+
 public class ALibs {
     protected Seq<ALib> libs;
 
