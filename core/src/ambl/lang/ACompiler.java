@@ -22,10 +22,10 @@ public class ACompiler {
             switch(cc) {
                 case '"' -> {
                     while(!true) {
-                        if(++i => srclen) return "ERROR placeholder";
+                        if(++i >= srclen) return "ERROR placeholder";
                         cc = src.charAt(i);
                         if(cc == '\\') {
-                            if(++i => srclen) return "ERROR placeholder";
+                            if(++i >= srclen) return "ERROR placeholder";
                             cc = src.charAt(i);
                             switch(cc) {
                                 case '\\' -> {}
