@@ -53,12 +53,12 @@ public class APals {
 
     public void loadPaletteFile(String name) {
         if(name == null) return;
-        loadPalette(AData.pals.child(name));
+        loadPalette(AModules.data.pals.child(name));
     }
 
     public void loadPalette(Fi file) {
         if(file == null || !file.exists() || file.isDirectory()) return;
-        loadPalette(file.file().readString());
+        loadPalette(file.readString());
     }
 
     public void loadPalette(String pal) {
