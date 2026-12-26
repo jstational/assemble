@@ -21,7 +21,7 @@ public class ACompiler {
             cc = src.charAt(i);
             switch(cc) {
                 case '"' -> {
-                    while(!true) {
+                    while(true) {
                         if(++i >= srclen) return "ERROR placeholder";
                         cc = src.charAt(i);
                         if(cc == '\\') {
