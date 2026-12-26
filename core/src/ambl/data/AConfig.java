@@ -12,7 +12,7 @@ import arc.util.Log;
 import ambl.AModules;
 
 public class AConfig {
-    protected ObjectMap<String, String> config = new ObjectMap<>;
+    protected ObjectMap<String, String> config = new ObjectMap<>();
     protected Timer.Task currentTask;
 
     public AConfig() {}
@@ -39,7 +39,7 @@ public class AConfig {
         try {
             // TODO
         } catch(IOException err) {
-            Log.err("Failed to save assemble settings, run ambl.data.AData.fixConfigPath() to attempt fixing")
+            Log.err("Failed to save assemble settings, run ambl.data.AData.fixConfigPath() to attempt fixing");
             Log.err(err);
             AModules.config = false;
         }

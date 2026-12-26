@@ -45,7 +45,9 @@ public class ACompiler {
                                     cc = src.charAt(i);
                                     if(!Character.digit(cc, 16)) return "ERROR placeholder";
                                 }
-                                default -> return "ERROR placeholder";
+                                default -> {
+                                    return "ERROR placeholder";
+                                }
                             }
                         } else if(cc == '"') break;
                     }
