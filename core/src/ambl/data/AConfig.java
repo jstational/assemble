@@ -32,12 +32,12 @@ public class AConfig {
     }
 
     protected void save() {
-        try {
-            // TODO
-        } catch(IOException err) {
-            Log.err("Failed to save assemble settings, run ambl.data.AData.fixConfigPath() to attempt fixing");
-            Log.err(err);
-            AModules.configEnabled = false;
-        }
+        //  try {
+        //      TODO
+        //  } catch(IOException err) {
+        //      Log.err("Failed to save assemble settings, run ambl.data.AData.fixConfigPath() to attempt fixing");
+        //      Log.err(err);
+        //      AModules.configEnabled = false;
+        //  }
     }
 }

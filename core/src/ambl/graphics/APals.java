@@ -5,7 +5,7 @@ import arc.files.Fi;
 import arc.util.serialization.*;
 
 import ambl.data.AData;
-import ambl.AssembleMod;
+import ambl.AModules;
 
 public class APals {
     private String desc, name, displayName;
@@ -53,12 +53,12 @@ public class APals {
 
     public void loadPaletteFile(String name) {
         if(name == null) return;
-        loadPalette(AData.palettes.child(name));
+        loadPalette(AData.pals.child(name));
     }
 
     public void loadPalette(Fi file) {
         if(file == null || !file.exists() || file.isDirectory()) return;
-        loadPalette(file.asFile().readString());
+        loadPalette(file.file().readString());
     }
 
     public void loadPalette(String pal) {

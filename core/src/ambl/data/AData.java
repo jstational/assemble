@@ -52,19 +52,19 @@ public class AData {
         } else {
             if(!libs.exists()) libs.mkdirs(); else if(!libs.isDirectory()) {
                 Log.err("Assemble libraries path did not resolve to a directory, run ambl.data.AData.fixLibsPath() in your console to attempt fixing");
-                AModules.libs = false;
+                AModules.libsEnabled = false;
             }
             if(!pals.exists()) pals.mkdirs(); else if(!pals.isDirectory()) {
                 Log.err("Assemble palettes path did not resolve to a directory, run ambl.data.AData.fixPalsPath() in your console to attempt fixing");
-                AModules.pals = false;
+                AModules.palsEnabled = false;
             }
             if(!exts.exists()) exts.mkdirs(); else if(!exts.isDirectory()) {
                 Log.err("Assemble extensions path did not resolve to a directory, run ambl.data.AData.fixExtsPath() in your console to attempt fixing");
-                AModules.exts = false;
+                AModules.extsEnabled = false;
             }
             if(!config.exists()) config.writeBytes(new byte[] {}); else if(Files.isRegularFile(config.file().toPath())) {
                 Log.err("Assemble config path did not resolve to a file, run ambl.data.AData.fixConfigPath() in your console to attempt fixing");
-                AModules.config = false;
+                AModules.configEnabled = false;
             }
         }
     }
@@ -77,7 +77,7 @@ public class AData {
         if(!canFixDataPath) return;
         try {
             Files.delete(data.file().toPath());
-            librs.mkdirs();
+            libs.mkdirs();
             pals.mkdirs();
             config.mkdirs();
         } catch(IOException err) {
@@ -100,7 +100,7 @@ public class AData {
         if(!canFixPalsPath) return;
         try {
             Files.delete(pals.file().toPath());
-            palettes.mkdirs();
+            pals.mkdirs();
         } catch(IOException err) {
             Log.err(err);
         }
