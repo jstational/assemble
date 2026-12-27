@@ -45,13 +45,13 @@ val dex = tasks.register("dex") {
 
     doLast {
         val d8Path: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/build-tools/" + getBuildConfig("androidBuildToolsVer") + "/" + (if(isWindows) "d8.bat" else "d8") else (if(isWindows) "d8.bat" else "d8")
-        val androidJar: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/platforms/" + getBuildConfig("androidPlatformToolsVer") + "/android.jar" else "android.jar"
+        val androidJar: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/platforms/" + getBuildConfig("androidPlatformsVer") + "/android.jar" else "android.jar"
 
         println("d8 path: " + d8Path)
         println("Android jar path: " + androidJar)
 
         val hasD8: Boolean = File(d8Path).exists().also {if(!it) println("android build tools version " + getBuildConfig("androidBuildToolsVer") + " is not intalled")}
-        val hasAndroidSDK: Boolean = File(androidJar).exists().also {if(!it) println("android platform tools version " + getBuildConfig("androidPlatformToolsVer") + " is not installed")}
+        val hasAndroidSDK: Boolean = File(androidJar).exists().also {if(!it) println("android platforms version " + getBuildConfig("androidPlatformsVer") + " is not installed")}
 
         if(hasD8 && hasAndroidSDK) {
             getFileInBuildDir("libs/dex.zip").parentFile.mkdirs()

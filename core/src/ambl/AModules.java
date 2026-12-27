@@ -11,6 +11,7 @@ import ambl.graphics.APals;
 import ambl.graphics.APalEditorDialog;
 import ambl.exts.AExts;
 import ambl.exts.AExtEditorDialog;
+import ambl.mlogdevtools.MdtIntegration;
 
 public final class AModules {
     public static ALibs libs = new ALibs();
@@ -26,6 +27,8 @@ public final class AModules {
     public static ADecompiler mainDecompiler = new ADecompiler();
 
     public static ALibEditorDialog libEditor = new ALibEditorDialog();
+
+    public static MdtIntegration mdtIntegration = new MdtIntegration();
 
     public static boolean libsEnabled = true;
     public static boolean palsEnabled = true;

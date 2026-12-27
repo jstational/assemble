@@ -5,3 +5,4 @@ unfinished!!! nothing works, im always procrastinating
 try these:
 1. DeterMination-Wind/LogicSugar
 2. cardillan/mindcode
+3. cardillan/MlogDevTools

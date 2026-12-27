@@ -1,3 +1,3 @@
 # config for building yourself
-androidPlatformToolsVer 36
+androidPlatformsVer android-36
 androidBuildToolsVer 36.0.0
