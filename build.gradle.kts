@@ -44,8 +44,8 @@ val dex = tasks.register("dex") {
     outputs.file(getProvInBuildDir("libs/dex.zip"))
 
     doLast {
-        val d8Path: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/build-tools/" + getBuildSetting("androidBuildToolsVer") + "/" + (if(isWindows) "d8.bat" else "d8") else (if(isWindows) "d8.bat" else "d8")
-        val androidJar: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/platforms/" + getBuildSetting("androidPlatformToolsVer") + "/android.jar" else "android.jar"
+        val d8Path: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/build-tools/" + getBuildConfig("androidBuildToolsVer") + "/" + (if(isWindows) "d8.bat" else "d8") else (if(isWindows) "d8.bat" else "d8")
+        val androidJar: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/platforms/" + getBuildConfig("androidPlatformToolsVer") + "/android.jar" else "android.jar"
 
         println("d8 path: " + d8Path)
         println("Android jar path: " + androidJar)
