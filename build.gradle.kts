@@ -47,8 +47,11 @@ val dex = tasks.register("dex") {
         val d8Path: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/build-tools/" + getBuildSetting("androidBuildToolsVer") + "/" + (if(isWindows) "d8.bat" else "d8") else (if(isWindows) "d8.bat" else "d8")
         val androidJar: String = if(sdkRoot.isNotEmpty()) sdkRoot + "/platforms/" + getBuildSetting("androidPlatformToolsVer") + "/android.jar" else "android.jar"
 
-        val hasD8: Boolean = File(d8Path).exists().also {if(!it) print("android build tools version " + getBuildConfig("androidBuildToolsVer") + " is not intalled")}
-        val hasAndroidSDK: Boolean = File(androidJar).exists().also {if(!it) print("android platform tools version " + getBuildConfig("androidPlatformToolsVer") + " is not installed")}
+        println("d8 path: " + d8Path)
+        println("Android jar path: " + androidJar)
+
+        val hasD8: Boolean = File(d8Path).exists().also {if(!it) println("android build tools version " + getBuildConfig("androidBuildToolsVer") + " is not intalled")}
+        val hasAndroidSDK: Boolean = File(androidJar).exists().also {if(!it) println("android platform tools version " + getBuildConfig("androidPlatformToolsVer") + " is not installed")}
 
         if(hasD8 && hasAndroidSDK) {
             getFileInBuildDir("libs/dex.zip").parentFile.mkdirs()
@@ -66,8 +69,8 @@ val dex = tasks.register("dex") {
             val process = ProcessBuilder(commands).directory(layout.buildDirectory.asFile.get()).redirectOutput(ProcessBuilder.Redirect.INHERIT).redirectError(ProcessBuilder.Redirect.INHERIT).start()
             val result: Int = process.waitFor()
 
-            print("Dexing returned " + result)
-            if(!getProvInBuildDir("libs/dex.zip").get().getAsFile().exists()) print("libs/dex.zip does not exist, an error occurred while dexing")
+            println("Dexing returned " + result)
+            if(!getProvInBuildDir("libs/dex.zip").get().getAsFile().exists()) println("libs/dex.zip does not exist, an error occurred while dexing")
         }
     }
 }
