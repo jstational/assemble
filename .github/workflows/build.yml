@@ -17,10 +17,10 @@ jobs:
           java-version: "17"
           distribution: "temurin"
 
-      - name: "Install Android SDK and Build tools"
+      - name: "Install Android Platform tools and Build tools"
         uses: "android-actions/setup-android@v4"
         with:
-          packages: "platform-tools platforms;android-37.0.4 build-tools;36.0.0"
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
 
       - name: "Setup gradle"
         uses: "gradle/actions/setup-gradle@v6"
@@ -34,4 +34,4 @@ jobs:
         uses: "actions/upload-artifact@v7"
         with: 
           name: "assemble"
-          path: "build/libs/*.jar"
+          path: "build/libs/assemble.jar"
