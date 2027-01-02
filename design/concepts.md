@@ -1,45 +1,49 @@
 this language is statically typed with an object oriented with multiple inheritance paradigm meant to compile to a language without arrays, and mutable strings
 
-#### classes
+**classes**
  - can extend multiple classes, inheriting their members
  - when multiple members from different superclasses have the same identifier except generics, it will throw a compile error
  - can be static, which prevents instantiating ths class
  - final classes cannot be extended
 
-#### inheritors
+**inheritors**
  - inheritors implement abstract methods by overriding them with a implementation
 
-#### members
+**members**
  - members of the root except classes are automatically static
  - members are public if there is no access modifier
 
-#### class members
+**class members**
  - can be:
     - **protected**, which only allows inheritors and this class to access it  
     - **private**, which only allows this class to access it  
 
-functions refer to callables that are members of the root  
-containers refer to both callables and classes
+**functions**  
+ - refer to callables that are members of the root  
+ 
+**containers**
+ - refer to both callables and classes
 
-#### methods
+**methods**
  - refers to callables within a class
  - abstract methods cannot have a body nor be called  
    abstract methods can only be declared in static classes
  - final methods cannot be overriden
 
-#### properties
+**properties**
  - final properties are constant values
  - static properties only have one instance in a class
 
-#### callables
+**callables**
  - callable parameters can be pointers
 
-#### primitives
+**primitives**
  - `num`
-   - represents a double
+ - represents a double
  - `bool`
  - `char`
- - `conststr`
+   - a number internally
+ - `str`
+   - unmodifiable string
  - `pool`
-   - must explicitly be a final variable
    - handled by creating a variable for each index

@@ -6,10 +6,12 @@ import arc.scene.style.*;
 import arc.Core;
 import arc.files.Fi;
 import arc.util.Log;
+import arc.Events;
 
 import mindustry.Vars;
 import mindustry.ui.dialogs.*;
 import mindustry.mod.Mods;
+import mindustry.game.EventType;
 import mindustry.mod.Mod;
 
 import ambl.logic.ADialog;
@@ -35,10 +37,15 @@ public final class AssembleMod extends Mod {
 
     @Override
     public void init() {
-        Vars.ui.settings.addCategory("Assemble", new TextureRegionDrawable(Core.atlas.find("assemble")), table -> {});
+        Events.on(() -> AModules.onClientLoad.run(), EventType.ClientLoadEvent.class);
+
+        if(Vars.headless) {
+            Log.err("Assemble wont initialize, currently on a headless device");
+            return;
+        }
 
         for(String curmod : incompatibleMods) if(Vars.mods.getMod(curmod) != null) {
-            Log.err("Assemble could not initialize, incompatible mods are active. See list of incompatible mods in settings");
+            Log.err("Assemble wont initialize, incompatible mods are active. See list of incompatible mods in settings");
             AModules.libsEnabled = false;
             AModules.palsEnabled = false;
             AModules.configEnabled = false;
@@ -47,5 +54,7 @@ public final class AssembleMod extends Mod {
         }
 
         Vars.ui.logic = new ADialog();
+
+        Events.on(() -> AModules.onClientLoadIfAssembleCanInit.run(), EventType.ClientLoadEvent.class);
     }
 }

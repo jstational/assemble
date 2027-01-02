@@ -1,14 +1,23 @@
 package tool;
 
-import java.io.File;
+import java.nio.files.Path;
+import java.nio.files.Files;
+
 import java.io.UncheckedIOException;
 import java.io.IOException;
+
+import java.util.stream.Stream;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+
+import javax.imageio.ImageIO;
 
 public class DirectoryPacker {
+    private final static Set<String> imageExtensions = Set.of(ImageIO.getReaderFileSuffixes());
+
     private File rootDir;
     private File outputDir;
 
@@ -30,7 +39,6 @@ public class DirectoryPacker {
     public void pack() {
         {
             List<File> targets = new ArrayList<>();
-            targets.clear();
             {
                 File[] rootDirSubdirs = rootDir.listFiles();
                 if(rootDirSubdirs == null) throw new UncheckedIOException(new IOException("Unable to list contents in directory: " + rootDir.getAbsolutePath()));
@@ -45,8 +53,19 @@ public class DirectoryPacker {
         }
     }
 
-    private static class Uimage {
+    private static class Texture {
         private String name;
         private int width, height;
+        private File sourceFile;
+
+        public Texture(File file) {}
+    }
+
+    // a group of images with the same size
+    private static class TextureGroup {
+        private int width, height;
+        private List<File> files = new ArrayList<>();
+
+        private TextureGroup(Texture[] textures) {}
     }
 }

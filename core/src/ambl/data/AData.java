@@ -26,7 +26,7 @@ public class AData {
     public AData() {
         boolean isNew = false;
 
-        data = Vars.dataDirectory.child("assemble");
+        data = Vars.dataDirectory.child("assemble_persistent_data");
         libs = data.child("libraries");
         exts = data.child("extensions");
         pals = data.child("palettes");

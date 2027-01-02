@@ -1,4 +1,4 @@
-package ambl.libs;
+package ambl.ui;
 
 import arc.scene.ui.Dialog;
 

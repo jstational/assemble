@@ -1,3 +1,4 @@
+/*
 package ambl.mlogdevtools;
 
 import arc.util.Log;
@@ -11,3 +12,4 @@ public class MdtIntegration {
         }
     }
 }
+*/

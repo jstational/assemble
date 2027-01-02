@@ -22,40 +22,107 @@ public class ACompiler {
             switch(cc) {
                 case '"' -> {
                     while(true) {
-                        if(++i >= srclen) return "ERROR placeholder";
+                        if(++i >= srclen) throw new AssembleCompilerException();
                         cc = src.charAt(i);
-                        if(cc == '\\') {
-                            if(++i >= srclen) return "ERROR placeholder";
+                        switch(cc) {
+                            case '\n' -> {
+                                throw new AssembleCompilerException();
+                            }
+                            case '\\' -> {
+                                if(++i >= srclen) throw new AssembleCompilerException();
+                                cc = src.charAt(i);
+                                switch(cc) {
+                                    case '\\' -> {}
+                                    case 'n' -> {}
+                                    case '"' -> {}
+                                    case 'u' -> {
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                    }
+                                    default -> {
+                                        throw new AssembleCompilerException();
+                                    }
+                                }
+                            }
+                            case '\\' -> {
+                                if(++i >= srclen) throw new AssembleCompilerException();
+                                cc = src.charAt(i);
+                                switch(cc) {
+                                    case '\\' -> {}
+                                    case 'n' -> {}
+                                    case '"' -> {}
+                                    case 'u' -> {
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                        if(++i >= srclen) throw new AssembleCompilerException();
+                                        cc = src.charAt(i);
+                                        if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                    }
+                                    default -> {
+                                        throw new AssembleCompilerException();
+                                    }
+                                }
+                            }
+                            case '"' -> break;
+                        }
+                    }
+                    if(++i >= srclen) throw new AssembleCompilerException(); // because the statement didnt end
+                    cc = src.charAt(i);
+                }
+                case '\'' -> {
+                    if(++i >= srclen) throw new AssembleCompilerException();
+                    cc = src.charAt(i);
+                    switch(cc) {
+                        case '\n' -> {
+                            throw new AssembleCompilerException();
+                        }
+                        case '\\' -> {
+                            if(++i >= srclen) throw new AssembleCompilerException();
                             cc = src.charAt(i);
                             switch(cc) {
                                 case '\\' -> {}
                                 case 'n' -> {}
                                 case '"' -> {}
                                 case 'u' -> {
-                                    if(++i >= srclen) return "ERROR placeholder";
+                                    if(++i >= srclen) throw new AssembleCompilerException();
                                     cc = src.charAt(i);
-                                    if(Character.digit(cc, 16) < 0) return "ERROR placeholder";
-                                    if(++i >= srclen) return "ERROR placeholder";
+                                    if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                    if(++i >= srclen) throw new AssembleCompilerException();
                                     cc = src.charAt(i);
-                                    if(Character.digit(cc, 16) < 0) return "ERROR placeholder";
-                                    if(++i >= srclen) return "ERROR placeholder";
+                                    if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                    if(++i >= srclen) throw new AssembleCompilerException();
                                     cc = src.charAt(i);
-                                    if(Character.digit(cc, 16) < 0) return "ERROR placeholder";
-                                    if(++i >= srclen) return "ERROR placeholder";
+                                    if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
+                                    if(++i >= srclen) throw new AssembleCompilerException();
                                     cc = src.charAt(i);
-                                    if(Character.digit(cc, 16) < 0) return "ERROR placeholder";
+                                    if(Character.digit(cc, 16) < 0) throw new AssembleCompilerException();
                                 }
                                 default -> {
-                                    return "ERROR placeholder";
+                                    throw new AssembleCompilerException();
                                 }
                             }
-                        } else if(cc == '"') break;
+                        }
+                        case '\'' -> {
+                            throw new AssembleCompilerException();
+                        }
                     }
-                    if(++i >= srclen) return "ERROR placeholder"; // because the statement didnt end
-                    cc = src.charAt(i);
-                }
-                case '\'' -> {
-                    // TODO
                 }
             }
         }
@@ -65,5 +132,19 @@ public class ACompiler {
         compiled.setLength(0);
 
         return compiled.toString();
+    }
+
+    public static class AssembleCompilerException extends RuntimeException {
+        public AssembleCompilerException(String m) {
+            super(m);
+        }
+
+        public AssembleCompilerException(String m, Throwable c) {
+            super(m, c);
+        }
+
+        public AssembleCompilerException() {
+            super("placeholder");
+        }
     }
 }

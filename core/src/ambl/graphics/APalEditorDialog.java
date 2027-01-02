@@ -1,4 +1,4 @@
-package ambl.graphics;
+package ambl.pals;
 
 import arc.scene.ui.Dialog;
 

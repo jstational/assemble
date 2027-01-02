@@ -8,7 +8,7 @@
     "subtitle": "while theyre out partying btw",
 
     "hidden": true,
-    "minGameVersion": "160.8",
+    "minGameVersion": "160.9",
 
     "java": true,
     "main": "ambl.AssembleMod",
